@@ -1,0 +1,4413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="My Library" />
+  <meta name="theme-color" content="#f8f5ef" />
+  <title>My Personal Library &amp; Knowledge Base</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #ffffff;
+      --surface-alt: #f2ede3;
+      --border: #e4ddd0;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', 'Noto Sans Telugu', Georgia, serif;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: #d6cdc0; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #92400e; border-color: #92400e; }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Pathways */
+    .pathways-section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pathways-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pathway-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      flex: 1 1 220px;
+    }
+
+    .pathway-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pathway-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .pathway-chip strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .pathway-chip span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Filters */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .search-wrap { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 560px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .input:focus, .select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: var(--surface);
+    }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Book Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #d6cdc0;
+    }
+
+    .cover-wrap {
+      position: relative;
+      height: 240px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback-cover {
+      width: 100%;
+      height: 100%;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      position: relative;
+    }
+
+    .fallback-cover::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255,255,255,0.22);
+    }
+
+    .fallback-cat {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      padding-left: 8px;
+    }
+
+    .fallback-title {
+      font-family: 'Fraunces', 'Noto Sans Telugu', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+      padding-left: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .fallback-author {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      padding-left: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-fav {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .badge-status {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(28, 25, 23, 0.82);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-status.completed { background: var(--green); }
+    .badge-status.reading { background: var(--blue); }
+    .badge-status.reference { background: var(--purple); }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-telugu {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-author {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .card-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .pill-lang {
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    .pill-notes {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .modal-body { grid-template-columns: 1fr; }
+    }
+
+    .modal-cover {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .modal-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .textarea:focus {
+      outline: 2px solid var(--accent);
+      background: var(--surface);
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .status-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .status-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .close-btn {
+      background: var(--surface-alt);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* View Tabs */
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .view-tab {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .view-tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Authors View */
+    .authors-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .authors-collapse-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .authors-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .authors-list.collapsed {
+      display: none;
+    }
+
+    .author-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .author-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .author-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .author-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .author-chip.active .author-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .author-header-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Highlight Banner & Goal */
+    .highlight-banner {
+      background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-text {
+      font-size: 0.9rem;
+      color: #451a03;
+    }
+
+    .highlight-text strong {
+      color: #92400e;
+    }
+
+    .goal-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Star Rating & Reread */
+    .star-row {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      cursor: pointer;
+      color: #d6d3d1;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .star-btn.lit {
+      color: #f59e0b;
+    }
+
+    .card-rating {
+      font-size: 0.78rem;
+      color: #d97706;
+      font-weight: 600;
+    }
+
+    /* Notes Feed */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .tag-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .notes-feed {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-snippet {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pick-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .pick-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>📚 Personal Library &amp; Knowledge Base</h1>
+        <p>Bilingual English &amp; Telugu Collection • Search, Track Reading &amp; Capture Takeaways</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btnPickNext">🎲 Pick Next Read</button>
+        <button class="btn" id="btnAddBook">+ Add Book</button>
+        <button class="btn" id="btnExport">⬇ Export JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆ Import JSON
+          <input type="file" id="inputImport" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" id="statsGrid"></section>
+    <section class="highlight-banner" id="highlightBanner"></section>
+
+    <div class="view-tabs">
+      <button class="view-tab active" id="tabAllBooks">📚 All Books</button>
+      <button class="view-tab" id="tabByAuthor">✍️ By Author</button>
+      <button class="view-tab" id="tabMyNotes">📝 My Notes &amp; Quotes</button>
+    </div>
+
+    <div id="allBooksView">
+      <section class="pathways-section">
+        <div class="section-title">🧭 Curated Reading Pathways <span style="font-size:0.8rem;font-weight:400;color:var(--text-muted);">(click to filter)</span></div>
+        <div class="pathways-row" id="pathwaysRow"></div>
+      </section>
+
+      <section class="controls">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" class="input" placeholder="Search English title, తెలుగు title, author, tags, or your notes..." />
+        </div>
+        <select id="langFilter" class="select">
+          <option value="all">All Languages</option>
+          <option value="English">English</option>
+          <option value="Telugu">Telugu (తెలుగు)</option>
+          <option value="Bilingual">Bilingual</option>
+        </select>
+        <select id="catFilter" class="select">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="statusFilter" class="select">
+          <option value="all">All Statuses</option>
+          <option value="unread">To Read</option>
+          <option value="reading">Reading</option>
+          <option value="completed">Completed</option>
+          <option value="reference">Reference</option>
+          <option value="favorites">★ Favorites</option>
+          <option value="has_notes">📝 Has Notes</option>
+        </select>
+        <select id="sortSelect" class="select">
+          <option value="default">Sort: Default</option>
+          <option value="title">Sort: Title (A-Z)</option>
+          <option value="author">Sort: Author (A-Z)</option>
+          <option value="notes">Sort: Notes First</option>
+        </select>
+      </section>
+
+      <div class="results-bar">
+        <span id="resultsCount">Showing 0 books</span>
+        <button class="btn" id="btnClearFilters" style="padding:5px 10px;font-size:0.78rem;">Reset Filters</button>
+      </div>
+
+      <section class="grid" id="bookGrid"></section>
+    </div>
+
+    <div id="byAuthorView" style="display:none;">
+      <div class="authors-collapse-wrap">
+        <div class="authors-toolbar">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;flex:1;">
+            <input type="text" id="authorSearchInput" class="input" style="max-width:300px;" placeholder="Filter authors by name..." />
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-muted);cursor:pointer;">
+              <input type="checkbox" id="chkMultiBookAuthors" /> Only authors with 2+ books
+            </label>
+          </div>
+          <button class="btn" id="btnToggleAuthorsList" style="padding:6px 12px;font-size:0.82rem;">▾ Hide Authors</button>
+        </div>
+        <div class="authors-list" id="authorsList"></div>
+      </div>
+      <div class="author-header-banner" id="authorHeaderBanner"></div>
+      <section class="grid" id="authorBookGrid"></section>
+    </div>
+
+    <div id="myNotesView" style="display:none;">
+      <div class="tag-cloud" id="tagCloud"></div>
+      <div class="notes-feed" id="notesFeed"></div>
+    </div>
+  </main>
+
+  <!-- Book Knowledge Base Modal -->
+  <div class="modal-backdrop" id="bookModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitleEn" style="font-size:1.35rem;"></h2>
+          <div id="modalTitleOrig" class="card-telugu" style="font-size:1rem;margin-top:2px;"></div>
+          <div id="modalAuthor" style="font-size:0.9rem;color:var(--text-muted);margin-top:4px;"></div>
+        </div>
+        <button class="close-btn" id="btnCloseModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-cover" id="modalCover"></div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+            <button class="btn" id="btnToggleFav" style="justify-content:center;">☆ Add to Favorites</button>
+            <button class="btn" id="btnToggleReread" style="justify-content:center;">🔁 Must Re-read</button>
+            <label class="btn" style="justify-content:center;cursor:pointer;font-size:0.78rem;">
+              📷 Upload Cover Photo
+              <input type="file" id="inputCustomCover" accept="image/*" style="display:none;" />
+            </label>
+            <button class="btn" id="btnOpenFloorCropper" style="justify-content:center;font-size:0.78rem;">✂️ Crop from Floor Photo</button>
+            <div style="font-size:0.78rem;color:var(--text-muted);text-align:center;" id="modalMetaInfo"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Reading Status</label>
+              <div class="status-row" id="modalStatusRow" style="margin-bottom:0;">
+                <button class="status-btn" data-status="unread">To Read</button>
+                <button class="status-btn" data-status="reading">Reading</button>
+                <button class="status-btn" data-status="completed">Completed</button>
+                <button class="status-btn" data-status="reference">Reference</button>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Your Rating</label>
+              <div class="star-row" id="modalStarRow">
+                <button class="star-btn" data-star="1">★</button>
+                <button class="star-btn" data-star="2">★</button>
+                <button class="star-btn" data-star="3">★</button>
+                <button class="star-btn" data-star="4">★</button>
+                <button class="star-btn" data-star="5">★</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Top 3 Takeaways</label>
+            <textarea class="textarea" id="noteTakeaways" placeholder="1. Key insight...&#10;2. Core framework...&#10;3. Actionable habit..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Favorite Quotes &amp; Page Highlights</label>
+            <textarea class="textarea" id="noteQuotes" placeholder="Save memorable quotes or page numbers here..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Personal Notes &amp; Connections</label>
+            <textarea class="textarea" id="noteGeneral" placeholder="How does this connect to other books in your library or your daily work?"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Custom Tags (comma separated)</label>
+            <input type="text" class="input" id="noteTags" placeholder="e.g. must-reread, leadership, gift-idea" />
+          </div>
+
+          <div class="field-group">
+            <label>Related / Connected Books</label>
+            <div style="display:flex;gap:8px;margin-bottom:6px;">
+              <select class="select" id="selectRelatedBook">
+                <option value="">+ Link a related book...</option>
+              </select>
+            </div>
+            <div id="relatedBooksChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+
+          <div class="field-group">
+            <label>Custom Cover URL (optional)</label>
+            <input type="url" class="input" id="noteCoverUrl" placeholder="https://... (or use Upload Cover Photo on the left)" />
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-primary" id="btnSaveNotes">💾 Save to Knowledge Base</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <h2>Add a New Book</h2>
+        <button class="close-btn" id="btnCloseAddModal">✕</button>
+      </div>
+      <div style="padding:24px;">
+        <div class="field-group">
+          <label>English Title *</label>
+          <input type="text" class="input" id="newTitleEn" placeholder="e.g. The Creative Act" />
+        </div>
+        <div class="field-group">
+          <label>Original Telugu Title (optional)</label>
+          <input type="text" class="input" id="newTitleOrig" placeholder="e.g. తెలుగు శీర్షిక" />
+        </div>
+        <div class="field-group">
+          <label>Author</label>
+          <input type="text" class="input" id="newAuthor" placeholder="e.g. Rick Rubin" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field-group">
+            <label>Language</label>
+            <select class="select" id="newLanguage">
+              <option value="English">English</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Telugu & English">Telugu &amp; English</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Category</label>
+            <input type="text" class="input" id="newCategory" value="Self-Help & Productivity" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button class="btn btn-primary" id="btnSaveNewBook">Add to Library</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pick Next Read Modal -->
+  <div class="modal-backdrop" id="pickModal">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-header">
+        <h2>🎲 Pick My Next Read</h2>
+        <button class="close-btn" id="btnClosePickModal">✕</button>
+      </div>
+      <div style="padding:20px 24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <select class="select" id="pickLang">
+            <option value="all">Any Language</option>
+            <option value="English">English</option>
+            <option value="Telugu">Telugu (తెలుగు)</option>
+          </select>
+          <select class="select" id="pickCat">
+            <option value="all">Any Category</option>
+          </select>
+        </div>
+        <div id="pickResults"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button class="btn btn-primary" id="btnRerollPick">🎲 Re-roll 3 Books</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floor Photo Cropper Modal -->
+  <div class="modal-backdrop" id="cropModal">
+    <div class="modal" style="max-width:860px;">
+      <div class="modal-header">
+        <div>
+          <h2>✂️ Crop Cover from Floor Photo</h2>
+          <p style="font-size:0.82rem;color:var(--text-muted);">1. Pick a floor photo • 2. Drag a box around the book cover • 3. Click "Use This Crop"</p>
+        </div>
+        <button class="close-btn" id="btnCloseCropModal">✕</button>
+      </div>
+      <div style="padding:18px 24px;">
+        <div id="floorPhotoStrip" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;">
+          <div style="flex:1;min-width:280px;text-align:center;background:var(--surface-alt);border-radius:12px;padding:10px;border:1px solid var(--border);">
+            <canvas id="cropCanvas" style="max-width:100%;max-height:58vh;cursor:crosshair;border-radius:8px;touch-action:none;"></canvas>
+          </div>
+          <div style="width:180px;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:0.78rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;">Crop Preview</div>
+            <canvas id="cropPreviewCanvas" width="180" height="250" style="width:180px;height:250px;background:var(--surface-alt);border-radius:10px;border:1px solid var(--border);object-fit:contain;"></canvas>
+            <button class="btn btn-primary" id="btnUseCrop" disabled>✓ Use This Crop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script id="books-data" type="application/json">[
+  {
+    "titleEn": "Atomic Habits",
+    "titleOriginal": "Atomic Habits",
+    "author": "James Clear",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-001",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12539702-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "Deep Work",
+    "titleOriginal": "Deep Work",
+    "author": "Cal Newport",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-002",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7988607-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "The Power of Habit",
+    "titleOriginal": "The Power of Habit",
+    "author": "Charles Duhigg",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-003",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9078085-M.jpg",
+    "year": 2012
+  },
+  {
+    "titleEn": "Smarter Faster Better",
+    "titleOriginal": "Smarter Faster Better",
+    "author": "Charles Duhigg",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-004",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12690321-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "Essentialism: The Disciplined Pursuit of Less",
+    "titleOriginal": "Essentialism",
+    "author": "Greg McKeown",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-005",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7285986-M.jpg",
+    "year": 2014
+  },
+  {
+    "titleEn": "The Compound Effect",
+    "titleOriginal": "The Compound Effect",
+    "author": "Darren Hardy",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-006",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7115046-M.jpg",
+    "year": 2010
+  },
+  {
+    "titleEn": "Hyperfocus",
+    "titleOriginal": "Hyperfocus",
+    "author": "Chris Bailey",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-007",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10239359-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "Dopamine Detox",
+    "titleOriginal": "Dopamine Detox",
+    "author": "Thibaut Meurisse",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-008",
+    "coverUrl": "https://covers.openlibrary.org/b/id/15089568-M.jpg",
+    "year": 2021
+  },
+  {
+    "titleEn": "Getting Things Done",
+    "titleOriginal": "Getting Things Done",
+    "author": "David Allen",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-009",
+    "coverUrl": "https://covers.openlibrary.org/b/id/109288-M.jpg",
+    "year": 2001
+  },
+  {
+    "titleEn": "The 5 AM Club",
+    "titleOriginal": "The 5 AM Club",
+    "author": "Robin Sharma",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-010",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10326643-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "The Miracle Morning",
+    "titleOriginal": "The Miracle Morning",
+    "author": "Hal Elrod",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-011",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8539416-M.jpg",
+    "year": 2012
+  },
+  {
+    "titleEn": "The 4-Hour Work Week",
+    "titleOriginal": "The 4-Hour Work Week",
+    "author": "Timothy Ferriss",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-012",
+    "coverUrl": "https://covers.openlibrary.org/b/id/539652-M.jpg"
+  },
+  {
+    "titleEn": "Eat That Frog!",
+    "titleOriginal": "Eat That Frog!",
+    "author": "Brian Tracy",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-013",
+    "coverUrl": "https://covers.openlibrary.org/b/id/847534-M.jpg",
+    "year": 2001
+  },
+  {
+    "titleEn": "Maximum Achievement",
+    "titleOriginal": "Maximum Achievement",
+    "author": "Brian Tracy",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-014",
+    "coverUrl": "https://covers.openlibrary.org/b/id/3931422-M.jpg",
+    "year": 1993
+  },
+  {
+    "titleEn": "Flight Plan",
+    "titleOriginal": "Flight Plan",
+    "author": "Brian Tracy",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-015",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6888286-M.jpg",
+    "year": 2008
+  },
+  {
+    "titleEn": "Get Smart!",
+    "titleOriginal": "Get Smart!",
+    "author": "Brian Tracy",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-016",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8873246-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "The 80/20 Principle",
+    "titleOriginal": "The 80/20 Principle",
+    "author": "Richard Koch",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-017",
+    "coverUrl": "https://covers.openlibrary.org/b/id/241591-M.jpg",
+    "year": 1997
+  },
+  {
+    "titleEn": "The 10X Rule",
+    "titleOriginal": "The 10X Rule",
+    "author": "Grant Cardone",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-018",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9978588-M.jpg",
+    "year": 2011
+  },
+  {
+    "titleEn": "Hidden Potential",
+    "titleOriginal": "Hidden Potential",
+    "author": "Adam Grant",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-019",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14445208-M.jpg",
+    "year": 2023
+  },
+  {
+    "titleEn": "Think Again",
+    "titleOriginal": "Think Again",
+    "author": "Adam Grant",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-020",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10470266-M.jpg",
+    "year": 2021
+  },
+  {
+    "titleEn": "Grit: The Power of Passion and Perseverance",
+    "titleOriginal": "Grit",
+    "author": "Angela Duckworth",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-021",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7438753-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "Mindset: The New Psychology of Success",
+    "titleOriginal": "Mindset",
+    "author": "Carol S. Dweck",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-022",
+    "coverUrl": "https://covers.openlibrary.org/b/id/746414-M.jpg",
+    "year": 2006
+  },
+  {
+    "titleEn": "The Happiness Advantage",
+    "titleOriginal": "The Happiness Advantage",
+    "author": "Shawn Achor",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-023",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6938464-M.jpg",
+    "year": 2010
+  },
+  {
+    "titleEn": "12 Rules for Life",
+    "titleOriginal": "12 Rules for Life",
+    "author": "Jordan Peterson",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-024",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8131760-M.jpg",
+    "year": 2015
+  },
+  {
+    "titleEn": "101 Essays That Will Change the Way You Think",
+    "titleOriginal": "101 Essays That Will Change the Way You Think",
+    "author": "Brianna Wiest",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-025",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10524689-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "Everything Is F*cked: A Book About Hope",
+    "titleOriginal": "Everything Is F*cked",
+    "author": "Mark Manson",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-026",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9351865-M.jpg",
+    "year": 2019
+  },
+  {
+    "titleEn": "Do Epic Shit",
+    "titleOriginal": "Do Epic Shit",
+    "author": "Ankur Warikoo",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-027",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12550538-M.jpg",
+    "year": 2021
+  },
+  {
+    "titleEn": "The Almanack of Naval Ravikant",
+    "titleOriginal": "The Almanack of Naval Ravikant",
+    "author": "Eric Jorgenson",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-028",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10449931-M.jpg",
+    "year": 2020
+  },
+  {
+    "titleEn": "Ikigai: The Japanese Secret to a Long and Happy Life",
+    "titleOriginal": "Ikigai",
+    "author": "Héctor García & Francesc Miralles",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-029",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11300391-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "The Ikigai Journey",
+    "titleOriginal": "The Ikigai Journey",
+    "author": "Héctor García & Francesc Miralles",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-030",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11300355-M.jpg",
+    "year": 2020
+  },
+  {
+    "titleEn": "The Code of the Extraordinary Mind",
+    "titleOriginal": "The Code of the Extraordinary Mind",
+    "author": "Vishen Lakhiani",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-031",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11185767-M.jpg",
+    "year": 1920
+  },
+  {
+    "titleEn": "Win Your Inner Battles",
+    "titleOriginal": "Win Your Inner Battles",
+    "author": "Darius Foroux",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-032",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8899736-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "What Got You Here Won't Get You There",
+    "titleOriginal": "What Got You Here Won't Get You There",
+    "author": "Marshall Goldsmith",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-033",
+    "coverUrl": "https://covers.openlibrary.org/b/id/749692-M.jpg",
+    "year": 2007
+  },
+  {
+    "titleEn": "The Magic of Thinking Big",
+    "titleOriginal": "The Magic of Thinking Big",
+    "author": "David J. Schwartz",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-034",
+    "coverUrl": "https://covers.openlibrary.org/b/id/480539-M.jpg",
+    "year": 1900
+  },
+  {
+    "titleEn": "Think and Grow Rich",
+    "titleOriginal": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-035",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14542536-M.jpg",
+    "year": 1937
+  },
+  {
+    "titleEn": "The Law of Success",
+    "titleOriginal": "The Law of Success",
+    "author": "Napoleon Hill",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-036",
+    "coverUrl": "https://covers.openlibrary.org/b/id/2292427-M.jpg",
+    "year": 1969
+  },
+  {
+    "titleEn": "The Power of Your Subconscious Mind",
+    "titleOriginal": "The Power of Your Subconscious Mind",
+    "author": "Joseph Murphy",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-037",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6553019-M.jpg",
+    "year": 1963
+  },
+  {
+    "titleEn": "The Power of Now",
+    "titleOriginal": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-038",
+    "coverUrl": "https://covers.openlibrary.org/b/id/551262-M.jpg",
+    "year": 1997
+  },
+  {
+    "titleEn": "Life's Amazing Secrets",
+    "titleOriginal": "Life's Amazing Secrets",
+    "author": "Gaur Gopal Das",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-039",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10836696-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "The Secret to Love, Health, and Money",
+    "titleOriginal": "The Secret to Love, Health, and Money",
+    "author": "Rhonda Byrne",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-040",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6792792-M.jpg"
+  },
+  {
+    "titleEn": "What to Say When You Talk to Your Self",
+    "titleOriginal": "What to Say When You Talk to Your Self",
+    "author": "Shad Helmstetter",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-041",
+    "coverUrl": "https://covers.openlibrary.org/b/id/809459-M.jpg",
+    "year": 1982
+  },
+  {
+    "titleEn": "How to Enjoy Your Life and Your Job",
+    "titleOriginal": "How to Enjoy Your Life and Your Job",
+    "author": "Dale Carnegie",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-042",
+    "coverUrl": "https://covers.openlibrary.org/b/id/5230006-M.jpg",
+    "year": 1973
+  },
+  {
+    "titleEn": "The Quick & Easy Way to Effective Speaking",
+    "titleOriginal": "The Quick and Easy Way to Effective Speaking",
+    "author": "Dale Carnegie",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-043",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14644643-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "The Leader in You",
+    "titleOriginal": "The Leader in You",
+    "author": "Dale Carnegie",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-044",
+    "coverUrl": "https://covers.openlibrary.org/b/id/409668-M.jpg",
+    "year": 1993
+  },
+  {
+    "titleEn": "100 Things Successful People Do",
+    "titleOriginal": "100 Things Successful People Do",
+    "author": "Nigel Cumberland",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-045",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9142231-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "The Laws of Lifetime Growth",
+    "titleOriginal": "The Laws of Lifetime Growth",
+    "author": "Dan Sullivan & Catherine Nomura",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-046",
+    "coverUrl": "https://covers.openlibrary.org/b/id/33640-M.jpg",
+    "year": 2006
+  },
+  {
+    "titleEn": "Personal Excellence",
+    "titleOriginal": "Personal Excellence",
+    "author": "Stephen Covey et al.",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-047",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8906945-M.jpg"
+  },
+  {
+    "titleEn": "Life Skills",
+    "titleOriginal": "Life Skills",
+    "author": "Larry James",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-048",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6502410-M.jpg",
+    "year": 1998
+  },
+  {
+    "titleEn": "How to Succeed (A Dynamite of a Book)",
+    "titleOriginal": "How to Succeed",
+    "author": "Abdussalam Chaus",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-049",
+    "coverUrl": "https://covers.openlibrary.org/b/id/4443121-M.jpg"
+  },
+  {
+    "titleEn": "Always Change a Losing Game",
+    "titleOriginal": "Always Change a Losing Game",
+    "author": "David Posen",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-050",
+    "coverUrl": "https://covers.openlibrary.org/b/id/1867652-M.jpg",
+    "year": 1994
+  },
+  {
+    "titleEn": "Overcoming Information Overload",
+    "titleOriginal": "Overcoming Information Overload",
+    "author": "Instant Manager",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-051",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10370434-M.jpg"
+  },
+  {
+    "titleEn": "12 Weeks to a Sharper You",
+    "titleOriginal": "12 Weeks to a Sharper You",
+    "author": "Sanjay Gupta",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-052",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13122336-M.jpg",
+    "year": 2022
+  },
+  {
+    "titleEn": "How to Read Better & Faster",
+    "titleOriginal": "How to Read Better and Faster",
+    "author": "Norman Lewis",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-053",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6982475-M.jpg",
+    "year": 1944
+  },
+  {
+    "titleEn": "Super Memory: It Can Be Yours",
+    "titleOriginal": "Super Memory: It Can Be Yours",
+    "author": "Shakuntala Devi",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-054",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9460903-M.jpg",
+    "year": 2011
+  },
+  {
+    "titleEn": "More Puzzles to Puzzle You",
+    "titleOriginal": "More Puzzles to Puzzle You",
+    "author": "Shakuntala Devi",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-055",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11226933-M.jpg"
+  },
+  {
+    "titleEn": "When Everything Changes, Change Everything",
+    "titleOriginal": "When Everything Changes, Change Everything",
+    "author": "Neale Donald Walsch",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-056",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11172914-M.jpg",
+    "year": 2009
+  },
+  {
+    "titleEn": "Don't Sweat the Small Stuff at Work",
+    "titleOriginal": "Don't Sweat the Small Stuff at Work",
+    "author": "Richard Carlson",
+    "language": "English",
+    "category": "Self-Help & Productivity",
+    "id": "book-057",
+    "coverUrl": "https://covers.openlibrary.org/b/id/546100-M.jpg",
+    "year": 1999
+  },
+  {
+    "titleEn": "Thinking, Fast and Slow",
+    "titleOriginal": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-058",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13290711-M.jpg",
+    "year": 2011
+  },
+  {
+    "titleEn": "The Art of Thinking Clearly",
+    "titleOriginal": "The Art of Thinking Clearly",
+    "author": "Rolf Dobelli",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-059",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8270423-M.jpg",
+    "year": 2013
+  },
+  {
+    "titleEn": "Algorithms to Live By",
+    "titleOriginal": "Algorithms to Live By",
+    "author": "Brian Christian & Tom Griffiths",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-060",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8042539-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "Factfulness",
+    "titleOriginal": "Factfulness",
+    "author": "Hans Rosling",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-061",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8186237-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "Lateral Thinking",
+    "titleOriginal": "Lateral Thinking",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-062",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10660143-M.jpg",
+    "year": 1970
+  },
+  {
+    "titleEn": "Serious Creativity",
+    "titleOriginal": "Serious Creativity",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-063",
+    "coverUrl": "https://covers.openlibrary.org/b/id/3975379-M.jpg",
+    "year": 1992
+  },
+  {
+    "titleEn": "The Six Value Medals",
+    "titleOriginal": "The Six Value Medals",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-064",
+    "coverUrl": "https://covers.openlibrary.org/b/id/69390-M.jpg",
+    "year": 2005
+  },
+  {
+    "titleEn": "Teach Your Child How to Think",
+    "titleOriginal": "Teach Your Child How to Think",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-065",
+    "coverUrl": "https://covers.openlibrary.org/b/id/95014-M.jpg",
+    "year": 1990
+  },
+  {
+    "titleEn": "How to Have a Beautiful Mind",
+    "titleOriginal": "How to Have a Beautiful Mind",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-066",
+    "coverUrl": "https://covers.openlibrary.org/b/id/69393-M.jpg",
+    "year": 2004
+  },
+  {
+    "titleEn": "Edward de Bono's Thinking Course",
+    "titleOriginal": "Edward de Bono's Thinking Course",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-067",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10839976-M.jpg",
+    "year": 1974
+  },
+  {
+    "titleEn": "Water Logic",
+    "titleOriginal": "Water Logic",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-068",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8185137-M.jpg",
+    "year": 1993
+  },
+  {
+    "titleEn": "Tactics: The Art and Science of Success",
+    "titleOriginal": "Tactics: The Art and Science of Success",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-069",
+    "coverUrl": "https://covers.openlibrary.org/b/id/529-M.jpg",
+    "year": 1984
+  },
+  {
+    "titleEn": "Letters to Thinkers",
+    "titleOriginal": "Letters to Thinkers",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-070",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10291946-M.jpg",
+    "year": 1988
+  },
+  {
+    "titleEn": "New Thinking for the New Millennium",
+    "titleOriginal": "New Thinking for the New Millennium",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-071",
+    "coverUrl": "https://covers.openlibrary.org/b/id/942423-M.jpg",
+    "year": 1990
+  },
+  {
+    "titleEn": "Intelligence, Information, Thinking",
+    "titleOriginal": "Intelligence, Information, Thinking",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-072",
+    "coverUrl": "https://covers.openlibrary.org/b/id/2988452-M.jpg",
+    "year": 2007
+  },
+  {
+    "titleEn": "H+ Plus: A New Religion?",
+    "titleOriginal": "H+ Plus",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-073",
+    "coverUrl": "https://covers.openlibrary.org/b/id/69909-M.jpg",
+    "year": 2007
+  },
+  {
+    "titleEn": "I Am Right, You Are Wrong",
+    "titleOriginal": "I Am Right, You Are Wrong",
+    "author": "Edward de Bono",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-074",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13067761-M.jpg",
+    "year": 2016
+  },
+  {
+    "titleEn": "Zoom Ahead",
+    "titleOriginal": "Zoom Ahead",
+    "author": "Michael Michalko",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-075",
+    "coverUrl": null,
+    "year": 1999
+  },
+  {
+    "titleEn": "Unlocking Creativity in the Workplace",
+    "titleOriginal": "Unlocking Creativity in the Workplace",
+    "author": "Various",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-076",
+    "coverUrl": "https://covers.openlibrary.org/b/id/776818-M.jpg",
+    "year": 2005
+  },
+  {
+    "titleEn": "101 Puzzles in Thought & Logic",
+    "titleOriginal": "101 Puzzles in Thought and Logic",
+    "author": "C.R. Wylie Jr.",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-077",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7293763-M.jpg"
+  },
+  {
+    "titleEn": "The Lady or the Tiger? & Other Logic Puzzles",
+    "titleOriginal": "The Lady or the Tiger?",
+    "author": "Raymond M. Smullyan",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-078",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13315532-M.jpg",
+    "year": 1982
+  },
+  {
+    "titleEn": "Brain Teasers",
+    "titleOriginal": "Brain Teasers",
+    "author": "Ravi Narula",
+    "language": "English",
+    "category": "Thinking & Creativity",
+    "id": "book-079",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12156976-M.jpg",
+    "year": 2005
+  },
+  {
+    "titleEn": "The Concise Laws of Human Nature",
+    "titleOriginal": "The Concise Laws of Human Nature",
+    "author": "Robert Greene",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-080",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8236222-M.jpg"
+  },
+  {
+    "titleEn": "Why Has Nobody Told Me This Before?",
+    "titleOriginal": "Why Has Nobody Told Me This Before?",
+    "author": "Julie Smith",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-081",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12821544-M.jpg",
+    "year": 2022
+  },
+  {
+    "titleEn": "Why You Act the Way You Do",
+    "titleOriginal": "Why You Act the Way You Do",
+    "author": "Tim LaHaye",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-082",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9314853-M.jpg",
+    "year": 1988
+  },
+  {
+    "titleEn": "I'm OK – You're OK",
+    "titleOriginal": "I'm OK - You're OK",
+    "author": "Thomas A. Harris",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-083",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6284327-M.jpg",
+    "year": 1969
+  },
+  {
+    "titleEn": "The Art of Being",
+    "titleOriginal": "The Art of Being",
+    "author": "Erich Fromm",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-084",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10201764-M.jpg",
+    "year": 1992
+  },
+  {
+    "titleEn": "The Science of Love",
+    "titleOriginal": "The Science of Love",
+    "author": "Glenn D. Wilson & Chris McLaughlin",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-085",
+    "coverUrl": "https://covers.openlibrary.org/b/id/947211-M.jpg",
+    "year": 2003
+  },
+  {
+    "titleEn": "Man's Search for Meaning",
+    "titleOriginal": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "language": "English",
+    "category": "Psychology",
+    "id": "book-086",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11203708-M.jpg",
+    "year": 2017
+  },
+  {
+    "titleEn": "How to Talk to Anyone",
+    "titleOriginal": "How to Talk to Anyone",
+    "author": "Leil Lowndes",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-087",
+    "coverUrl": "https://covers.openlibrary.org/b/id/58950-M.jpg",
+    "year": 1999
+  },
+  {
+    "titleEn": "Exactly What to Say",
+    "titleOriginal": "Exactly What to Say",
+    "author": "Phil M. Jones",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-088",
+    "coverUrl": "https://covers.openlibrary.org/b/id/15276297-M.jpg",
+    "year": 2017
+  },
+  {
+    "titleEn": "Getting to Yes",
+    "titleOriginal": "Getting to Yes",
+    "author": "Roger Fisher & William Ury",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-089",
+    "coverUrl": "https://covers.openlibrary.org/b/id/96165-M.jpg",
+    "year": 1981
+  },
+  {
+    "titleEn": "The Art of Listening",
+    "titleOriginal": "The Art of Listening",
+    "author": "Erich Fromm",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-090",
+    "coverUrl": "https://covers.openlibrary.org/b/id/630012-M.jpg",
+    "year": 1991
+  },
+  {
+    "titleEn": "How to Get What You Want from Almost Anybody",
+    "titleOriginal": "How to Get What You Want from Almost Anybody",
+    "author": "T. Scott Gross",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-091",
+    "coverUrl": "https://covers.openlibrary.org/b/id/785221-M.jpg",
+    "year": 1992
+  },
+  {
+    "titleEn": "How to Win Any Argument",
+    "titleOriginal": "How to Win Any Argument",
+    "author": "Robert Mayer",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-092",
+    "coverUrl": "https://covers.openlibrary.org/b/id/799868-M.jpg",
+    "year": 2005
+  },
+  {
+    "titleEn": "I'm Right, You're Wrong, Now What?",
+    "titleOriginal": "I'm Right, You're Wrong, Now What?",
+    "author": "Xavier Amador",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-093",
+    "coverUrl": "https://covers.openlibrary.org/b/id/5147110-M.jpg",
+    "year": 2008
+  },
+  {
+    "titleEn": "Men Are from Mars, Women Are from Venus",
+    "titleOriginal": "Men Are from Mars, Women Are from Venus",
+    "author": "John Gray",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-094",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10991-M.jpg",
+    "year": 1992
+  },
+  {
+    "titleEn": "Why Mars & Venus Collide",
+    "titleOriginal": "Why Mars and Venus Collide",
+    "author": "John Gray",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-095",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10429706-M.jpg",
+    "year": 1998
+  },
+  {
+    "titleEn": "How to Get What You Want and Want What You Have",
+    "titleOriginal": "How to Get What You Want and Want What You Have",
+    "author": "John Gray",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-096",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8259669-M.jpg",
+    "year": 1999
+  },
+  {
+    "titleEn": "Effective Writing",
+    "titleOriginal": "Effective Writing",
+    "author": "Christopher Turk & John Kirkman",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-097",
+    "coverUrl": "https://covers.openlibrary.org/b/id/270107-M.jpg",
+    "year": 1982
+  },
+  {
+    "titleEn": "Better English Pronunciation",
+    "titleOriginal": "Better English Pronunciation",
+    "author": "J.D.O. Connor",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-098",
+    "coverUrl": "https://covers.openlibrary.org/b/id/4402219-M.jpg"
+  },
+  {
+    "titleEn": "Communication for International Business",
+    "titleOriginal": "Communication for International Business",
+    "author": "Bob Dignen & Ian McMaster",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-099",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13981290-M.jpg",
+    "year": 2013
+  },
+  {
+    "titleEn": "1001 Ways to Improve Your Conversation & Speeches",
+    "titleOriginal": "1001 Ways to Improve Your Conversation and Speeches",
+    "author": "Herbert V. Prochnow",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-100",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13924678-M.jpg",
+    "year": 2005
+  },
+  {
+    "titleEn": "The Business of Assertiveness",
+    "titleOriginal": "The Business of Assertiveness",
+    "author": "BBC Business",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-101",
+    "coverUrl": "https://covers.openlibrary.org/b/id/1284032-M.jpg"
+  },
+  {
+    "titleEn": "The Persuaders",
+    "titleOriginal": "The Persuaders",
+    "author": "James Garvey",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-102",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14424684-M.jpg"
+  },
+  {
+    "titleEn": "World's Greatest Speeches",
+    "titleOriginal": "World's Greatest Speeches",
+    "author": "Various",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-103",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11491501-M.jpg",
+    "year": 1994
+  },
+  {
+    "titleEn": "Inspiring Speeches & Lives",
+    "titleOriginal": "Inspiring Speeches and Lives",
+    "author": "Various",
+    "language": "English",
+    "category": "Communication & Relationships",
+    "id": "book-104",
+    "coverUrl": "https://covers.openlibrary.org/b/id/1764571-M.jpg"
+  },
+  {
+    "titleEn": "The Psychology of Money",
+    "titleOriginal": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "language": "English",
+    "category": "Business & Finance",
+    "id": "book-105",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10389354-M.jpg",
+    "year": 2020
+  },
+  {
+    "titleEn": "The Intelligent Investor",
+    "titleOriginal": "The Intelligent Investor",
+    "author": "Benjamin Graham",
+    "language": "English",
+    "category": "Business & Finance",
+    "id": "book-106",
+    "coverUrl": "https://covers.openlibrary.org/b/id/36434-M.jpg",
+    "year": 1949
+  },
+  {
+    "titleEn": "Rich Dad Poor Dad",
+    "titleOriginal": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "language": "English",
+    "category": "Business & Finance",
+    "id": "book-107",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8315603-M.jpg",
+    "year": 1997
+  },
+  {
+    "titleEn": "Rich Dad's Guide to Investing",
+    "titleOriginal": "Rich Dad's Guide to Investing",
+    "author": "Robert T. Kiyosaki",
+    "language": "English",
+    "category": "Business & Finance",
+    "id": "book-108",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8013287-M.jpg",
+    "year": 2000
+  },
+  {
+    "titleEn": "Why We Want You to Be Rich",
+    "titleOriginal": "Why We Want You to Be Rich",
+    "author": "Donald J. Trump & Robert T. Kiyosaki",
+    "language": "English",
+    "category": "Business & Finance",
+    "id": "book-109",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8939974-M.jpg",
+    "year": 2014
+  },
+  {
+    "titleEn": "Start With Why",
+    "titleOriginal": "Start With Why",
+    "author": "Simon Sinek",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-110",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6395237-M.jpg",
+    "year": 2009
+  },
+  {
+    "titleEn": "The Diary of a CEO",
+    "titleOriginal": "The Diary of a CEO",
+    "author": "Steven Bartlett",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-111",
+    "coverUrl": "https://covers.openlibrary.org/b/id/15208285-M.jpg",
+    "year": 2023
+  },
+  {
+    "titleEn": "The Culture Code",
+    "titleOriginal": "The Culture Code",
+    "author": "Daniel Coyle",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-112",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10242550-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "Rework",
+    "titleOriginal": "Rework",
+    "author": "Jason Fried & David Heinemeier Hansson",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-113",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6679955-M.jpg",
+    "year": 2010
+  },
+  {
+    "titleEn": "The $100 Startup",
+    "titleOriginal": "The $100 Startup",
+    "author": "Chris Guillebeau",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-114",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7257004-M.jpg",
+    "year": 2012
+  },
+  {
+    "titleEn": "Building a StoryBrand",
+    "titleOriginal": "Building a StoryBrand",
+    "author": "Donald Miller",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-115",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8458703-M.jpg",
+    "year": 2017
+  },
+  {
+    "titleEn": "Connecting the Dots",
+    "titleOriginal": "Connecting the Dots",
+    "author": "John Chambers",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-116",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8276287-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "The Road Ahead",
+    "titleOriginal": "The Road Ahead",
+    "author": "Bill Gates",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-117",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7867646-M.jpg",
+    "year": 1995
+  },
+  {
+    "titleEn": "The Gold Mine Effect",
+    "titleOriginal": "The Gold Mine Effect",
+    "author": "Rasmus Ankersen",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-118",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9001124-M.jpg",
+    "year": 2012
+  },
+  {
+    "titleEn": "The 108 Skills of Natural Born Leaders",
+    "titleOriginal": "The 108 Skills of Natural Born Leaders",
+    "author": "Warren Blank",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-119",
+    "coverUrl": "https://covers.openlibrary.org/b/id/610620-M.jpg",
+    "year": 2001
+  },
+  {
+    "titleEn": "The 110% Solution",
+    "titleOriginal": "The 110% Solution",
+    "author": "Mark H. McCormack",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-120",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7942872-M.jpg",
+    "year": 1990
+  },
+  {
+    "titleEn": "The 45 Second Presentation That Will Change Your Life",
+    "titleOriginal": "The 45 Second Presentation",
+    "author": "Don Failla",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-121",
+    "coverUrl": "https://covers.openlibrary.org/b/id/2007801-M.jpg",
+    "year": 2002
+  },
+  {
+    "titleEn": "Chanakya Neeti: Strategies for Success",
+    "titleOriginal": "Chanakya Neeti",
+    "author": "Radhakrishnan Pillai",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-122",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12473836-M.jpg"
+  },
+  {
+    "titleEn": "Corporate Chanakya",
+    "titleOriginal": "Corporate Chanakya",
+    "author": "Radhakrishnan Pillai",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-123",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10328236-M.jpg",
+    "year": 2010
+  },
+  {
+    "titleEn": "Chanakya in Daily Life",
+    "titleOriginal": "Chanakya in Daily Life",
+    "author": "Radhakrishnan Pillai",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-124",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Thus Spoke Chanakya",
+    "titleOriginal": "Thus Spoke Chanakya",
+    "author": "Radhakrishnan Pillai",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-125",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13899332-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "The Talent Sutra: An Indian Approach to Learning",
+    "titleOriginal": "The Talent Sutra",
+    "author": "Devdutt Pattanaik",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-126",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13183491-M.jpg"
+  },
+  {
+    "titleEn": "The Success Sutra: An Indian Approach to Wealth",
+    "titleOriginal": "The Success Sutra",
+    "author": "Devdutt Pattanaik",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-127",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8003766-M.jpg"
+  },
+  {
+    "titleEn": "Project Management",
+    "titleOriginal": "Project Management",
+    "author": "Various",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-128",
+    "coverUrl": "https://covers.openlibrary.org/b/id/3853636-M.jpg",
+    "year": 1968
+  },
+  {
+    "titleEn": "Murphy's Law",
+    "titleOriginal": "Murphy's Law",
+    "author": "Arthur Bloch",
+    "language": "English",
+    "category": "Business & Leadership",
+    "id": "book-129",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6694862-M.jpg",
+    "year": 1990
+  },
+  {
+    "titleEn": "Clean Code",
+    "titleOriginal": "Clean Code",
+    "author": "Robert C. Martin",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-130",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8065615-M.jpg",
+    "year": 2008
+  },
+  {
+    "titleEn": "The Design of Everyday Things",
+    "titleOriginal": "The Design of Everyday Things",
+    "author": "Don Norman",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-131",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10007224-M.jpg"
+  },
+  {
+    "titleEn": "Learning React",
+    "titleOriginal": "Learning React",
+    "author": "Alex Banks & Eve Porcello",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-132",
+    "coverUrl": "https://covers.openlibrary.org/b/id/10282783-M.jpg",
+    "year": 2018
+  },
+  {
+    "titleEn": "Angular 2 Cookbook",
+    "titleOriginal": "Angular 2 Cookbook",
+    "author": "Matt Frisbie",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-133",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8512258-M.jpg",
+    "year": 2017
+  },
+  {
+    "titleEn": "Head Rush Ajax",
+    "titleOriginal": "Head Rush Ajax",
+    "author": "Brett McLaughlin",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-134",
+    "coverUrl": "https://covers.openlibrary.org/b/id/389259-M.jpg",
+    "year": 2006
+  },
+  {
+    "titleEn": "Java 6 Programming Black Book",
+    "titleOriginal": "Java 6 Programming Black Book",
+    "author": "Kogent Solutions",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-135",
+    "coverUrl": "https://covers.openlibrary.org/b/id/410889-M.jpg"
+  },
+  {
+    "titleEn": "UNIX Shell Programming",
+    "titleOriginal": "UNIX Shell Programming",
+    "author": "Yashavant Kanetkar",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-136",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8088924-M.jpg",
+    "year": 2003
+  },
+  {
+    "titleEn": "Agile Software Requirements",
+    "titleOriginal": "Agile Software Requirements",
+    "author": "Dean Leffingwell",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-137",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8615770-M.jpg",
+    "year": 2010
+  },
+  {
+    "titleEn": "Faster: 100 Ways to Improve Your Digital Life",
+    "titleOriginal": "Faster",
+    "author": "Ankit Fadia",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-138",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7295730-M.jpg",
+    "year": 2013
+  },
+  {
+    "titleEn": "Even You Can Hack! E-Mail Hacking",
+    "titleOriginal": "E-Mail Hacking",
+    "author": "Ankit Fadia",
+    "language": "English",
+    "category": "Software & Tech",
+    "id": "book-139",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8238728-M.jpg"
+  },
+  {
+    "titleEn": "Meditations",
+    "titleOriginal": "Meditations",
+    "author": "Marcus Aurelius",
+    "language": "English",
+    "category": "Spirituality & Philosophy",
+    "id": "book-140",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13202688-M.jpg",
+    "year": 2020
+  },
+  {
+    "titleEn": "Chinese Wisdom for Today",
+    "titleOriginal": "Chinese Wisdom for Today",
+    "author": "Stephen Mitchell",
+    "language": "English",
+    "category": "Spirituality & Philosophy",
+    "id": "book-141",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9044244-M.jpg"
+  },
+  {
+    "titleEn": "Buddhism for the Future",
+    "titleOriginal": "Buddhism for the Future",
+    "author": "Unknown",
+    "language": "English",
+    "category": "Spirituality & Philosophy",
+    "id": "book-142",
+    "coverUrl": "https://covers.openlibrary.org/b/id/7943804-M.jpg",
+    "year": 1988
+  },
+  {
+    "titleEn": "Practical Meditation",
+    "titleOriginal": "Practical Meditation",
+    "author": "Unknown",
+    "language": "English",
+    "category": "Spirituality & Philosophy",
+    "id": "book-143",
+    "coverUrl": "https://covers.openlibrary.org/b/id/1991931-M.jpg",
+    "year": 2003
+  },
+  {
+    "titleEn": "7 Secrets of Vishnu",
+    "titleOriginal": "7 Secrets of Vishnu",
+    "author": "Devdutt Pattanaik",
+    "language": "English",
+    "category": "Spirituality & Philosophy",
+    "id": "book-144",
+    "coverUrl": "https://covers.openlibrary.org/b/id/13297367-M.jpg",
+    "year": 2011
+  },
+  {
+    "titleEn": "Tales from the Puranas",
+    "titleOriginal": "Tales from the Puranas",
+    "author": "Unknown",
+    "language": "English",
+    "category": "Spirituality & Philosophy",
+    "id": "book-145",
+    "coverUrl": "https://covers.openlibrary.org/b/id/15221512-M.jpg",
+    "year": 2023
+  },
+  {
+    "titleEn": "1001 Inventions That Changed the World",
+    "titleOriginal": "1001 Inventions That Changed the World",
+    "author": "Jack Challoner",
+    "language": "English",
+    "category": "History & Science",
+    "id": "book-146",
+    "coverUrl": "https://covers.openlibrary.org/b/id/11572363-M.jpg",
+    "year": 2009
+  },
+  {
+    "titleEn": "Tell Me Why: 100 Great Lives",
+    "titleOriginal": "Tell Me Why: 100 Great Lives",
+    "author": "Manorama",
+    "language": "English",
+    "category": "History & Science",
+    "id": "book-147",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6689892-M.jpg"
+  },
+  {
+    "titleEn": "The Financial Expert",
+    "titleOriginal": "The Financial Expert",
+    "author": "R.K. Narayan",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-148",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14960912-M.jpg",
+    "year": 1965
+  },
+  {
+    "titleEn": "The Man-Eater of Malgudi",
+    "titleOriginal": "The Man-Eater of Malgudi",
+    "author": "R.K. Narayan",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-149",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8117518-M.jpg",
+    "year": 1965
+  },
+  {
+    "titleEn": "Mr. Sampath – The Printer of Malgudi",
+    "titleOriginal": "Mr. Sampath",
+    "author": "R.K. Narayan",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-150",
+    "coverUrl": "https://covers.openlibrary.org/b/id/4364200-M.jpg"
+  },
+  {
+    "titleEn": "The Fountainhead",
+    "titleOriginal": "The Fountainhead",
+    "author": "Ayn Rand",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-151",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6767765-M.jpg",
+    "year": 1943
+  },
+  {
+    "titleEn": "Gitanjali",
+    "titleOriginal": "Gitanjali",
+    "author": "Rabindranath Tagore",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-152",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8246100-M.jpg",
+    "year": 1910
+  },
+  {
+    "titleEn": "The Lost Symbol",
+    "titleOriginal": "The Lost Symbol",
+    "author": "Dan Brown",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-153",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8373389-M.jpg",
+    "year": 2009
+  },
+  {
+    "titleEn": "Digital Fortress",
+    "titleOriginal": "Digital Fortress",
+    "author": "Dan Brown",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-154",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8396115-M.jpg",
+    "year": 1998
+  },
+  {
+    "titleEn": "Deception Point",
+    "titleOriginal": "Deception Point",
+    "author": "Dan Brown",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-155",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14553479-M.jpg",
+    "year": 2001
+  },
+  {
+    "titleEn": "Short Stories of Sherlock Holmes",
+    "titleOriginal": "Short Stories of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-156",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9246437-M.jpg",
+    "year": 1946
+  },
+  {
+    "titleEn": "The Mind of Mr. J.G. Reeder",
+    "titleOriginal": "The Mind of Mr. J.G. Reeder",
+    "author": "Edgar Wallace",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-157",
+    "coverUrl": "https://covers.openlibrary.org/b/id/890211-M.jpg",
+    "year": 1984
+  },
+  {
+    "titleEn": "The Secret Speech",
+    "titleOriginal": "The Secret Speech",
+    "author": "Tom Rob Smith",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-158",
+    "coverUrl": "https://covers.openlibrary.org/b/id/6280107-M.jpg",
+    "year": 1994
+  },
+  {
+    "titleEn": "Left Behind",
+    "titleOriginal": "Left Behind",
+    "author": "Tim LaHaye & Jerry B. Jenkins",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-159",
+    "coverUrl": "https://covers.openlibrary.org/b/id/1470939-M.jpg",
+    "year": 1995
+  },
+  {
+    "titleEn": "If God Was a Banker",
+    "titleOriginal": "If God Was a Banker",
+    "author": "Ravi Subramanian",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-160",
+    "coverUrl": "https://covers.openlibrary.org/b/id/726896-M.jpg",
+    "year": 2007
+  },
+  {
+    "titleEn": "The Valmiki Syndrome",
+    "titleOriginal": "The Valmiki Syndrome",
+    "author": "Ashok K. Banker",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-161",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "When the Sky Is Fallin'",
+    "titleOriginal": "When the Sky Is Fallin",
+    "author": "Hemant Ratanshi",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-162",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Great Selected Short Stories",
+    "titleOriginal": "Great Selected Short Stories",
+    "author": "Various",
+    "language": "English",
+    "category": "Fiction & Literature",
+    "id": "book-163",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14916179-M.jpg",
+    "year": 1968
+  },
+  {
+    "titleEn": "Read and Become Rich",
+    "titleOriginal": "చదివి సంపన్నులవండి",
+    "author": "Burk Hedges (బర్క్ హెడ్జెస్)",
+    "language": "Telugu",
+    "category": "Business & Finance",
+    "id": "book-164",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Skill with People (Vyavahara Dakshata)",
+    "titleOriginal": "వ్యవహార దక్షత",
+    "author": "Les Giblin (లెస్ గిబ్లిన్)",
+    "language": "Telugu",
+    "category": "Communication & Relationships",
+    "id": "book-165",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "The Art of Winning Everyone (How to Win Friends)",
+    "titleOriginal": "అందరినీ ఆకట్టుకునే కళ",
+    "author": "Dale Carnegie (డేల్ కార్నెగీ)",
+    "language": "Telugu",
+    "category": "Communication & Relationships",
+    "id": "book-166",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "7 Steps to a Higher Level",
+    "titleOriginal": "ఉన్నత స్థాయికి 7 మెట్లు",
+    "author": "Dr. Y.S. Rao (డా. వై.ఎస్. రావు)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-167",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Personality Touch",
+    "titleOriginal": "పర్సనాలిటీ టచ్",
+    "author": "C.V. Sarveswara Sharma (సి.వి. సర్వేశ్వర శర్మ)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-168",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Do You Want to Change?",
+    "titleOriginal": "మీరు మారాలనుకుంటున్నారా?",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-169",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Soft Skills",
+    "titleOriginal": "సాఫ్ట్ స్కిల్స్",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Communication & Relationships",
+    "id": "book-170",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Eloquence / Art of Speaking (Vakchaturyam)",
+    "titleOriginal": "వాక్చాతుర్యం",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Communication & Relationships",
+    "id": "book-171",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Positive Thinking",
+    "titleOriginal": "పాజిటివ్ థింకింగ్",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-172",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Self-Confidence",
+    "titleOriginal": "సెల్ఫ్ కాన్ఫిడెన్స్",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-173",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Stress Management",
+    "titleOriginal": "స్ట్రెస్ (మానసిక ఒత్తిడి నుండి బయటపడండి)",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Psychology",
+    "id": "book-174",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Wake Up! Reach Your Goal!",
+    "titleOriginal": "మేలుకోండి! లక్ష్యాన్ని చేరుకోండి!",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-175",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "NLP: Language of Mind, Mind Magic",
+    "titleOriginal": "NLP మనసు భాష మైండ్ మేజిక్",
+    "author": "Dr. B.V. Pattabhiram (డా. బి.వి. పట్టాభిరామ్)",
+    "language": "Telugu",
+    "category": "Psychology",
+    "id": "book-176",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Be Rich & Happy",
+    "titleOriginal": "ధనవంతుడు - ఆనందించు",
+    "author": "Robert T. Kiyosaki (రాబర్ట్ టి. కియోసాకి)",
+    "language": "Telugu",
+    "category": "Business & Finance",
+    "id": "book-177",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Rich Dad's Business School",
+    "titleOriginal": "రిచ్ డాడ్ బిజినెస్ స్కూల్",
+    "author": "Robert T. Kiyosaki (రాబర్ట్ టి. కియోసాకి)",
+    "language": "Telugu",
+    "category": "Business & Finance",
+    "id": "book-178",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Mutual Funds",
+    "titleOriginal": "మ్యూచువల్ ఫండ్స్",
+    "author": "Dr. K. Kiran Kumar (డా. కె. కిరణ్ కుమార్)",
+    "language": "Telugu",
+    "category": "Business & Finance",
+    "id": "book-179",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Futures & Options",
+    "titleOriginal": "ఫ్యూచర్స్ & ఆప్షన్స్",
+    "author": "Dr. K. Kiran Kumar (డా. కె. కిరణ్ కుమార్)",
+    "language": "Telugu",
+    "category": "Business & Finance",
+    "id": "book-180",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Corporate Marketing 101",
+    "titleOriginal": "కార్పొరేట్ మార్కెటింగ్ 101",
+    "author": "Various",
+    "language": "Telugu",
+    "category": "Business & Finance",
+    "id": "book-181",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Tension-Free Techniques",
+    "titleOriginal": "టెన్షన్ ఫ్రీ టెక్నిక్స్",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-182",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Leadership Skills",
+    "titleOriginal": "నాయకత్వ నైపుణ్యం (Leadership)",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Business & Leadership",
+    "id": "book-183",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Tips for Success",
+    "titleOriginal": "విజయానికి చిట్కాలు",
+    "author": "P. Rajeswara Rao (పి. రాజేశ్వర రావు)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-184",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Another Step to Success",
+    "titleOriginal": "విజయానికి మరో మెట్టు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-185",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Dream Like Them, Achieve Like Them",
+    "titleOriginal": "వారిలా కలగనండి - వారిలా సాధించండి",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-186",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Think Big",
+    "titleOriginal": "థింక్ బిగ్",
+    "author": "Aditya Sivakumar (ఆదిత్య శివకుమార్)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-187",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "The Last Lecture",
+    "titleOriginal": "ది లాస్ట్ లెక్చర్",
+    "author": "Randy Pausch (ర్యాండీ పాష్)",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-188",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Secret of Concentration",
+    "titleOriginal": "ఏకాగ్రతా రహస్యం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-189",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Great Thoughts - Miracles",
+    "titleOriginal": "గొప్ప ఆలోచనలు - అద్భుతాలు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-190",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Let's Listen to Children",
+    "titleOriginal": "పిల్లల మాట విందాం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Communication & Relationships",
+    "id": "book-191",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Beauty Tips for Women",
+    "titleOriginal": "స్త్రీల కోసం సౌందర్య చిట్కాలు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-192",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Women's Guide (Mahila Margadarsini)",
+    "titleOriginal": "మహిళా మార్గదర్శిని",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Self-Help & Productivity",
+    "id": "book-193",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Upanishad Ratnavali (Vol 1-4)",
+    "titleOriginal": "ఉపనిషత్ రత్నావళి (1-4 భాగాలు)",
+    "author": "Sri Vidyaranya / Vemuri",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-194",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Bhagavad Gita",
+    "titleOriginal": "భగవద్గీత",
+    "author": "Traditional",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-195",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Yathartha Geeta",
+    "titleOriginal": "యథార్థ గీత",
+    "author": "Swami Adgadanand",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-196",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "The Four Vedas (Chaturvedamulu)",
+    "titleOriginal": "చతుర్వేదములు",
+    "author": "Sri Ballari Venkataramana (శ్రీ బళ్లారి వెంకటరమణ)",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-197",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Kathopanishad",
+    "titleOriginal": "కథోపనిషత్తు",
+    "author": "Traditional",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-198",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Shringaropanishat",
+    "titleOriginal": "శృంగారోపనిషత్",
+    "author": "Osho (ఓషో)",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-199",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Pearls from the Mahabharata",
+    "titleOriginal": "మహాభారతంలో ముత్యాలు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-200",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Mahabharata Ratnataruvu",
+    "titleOriginal": "మహాభారత రత్నతరువు",
+    "author": "Srikantha Viswanatha Sastry",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-201",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Yaksha's Questions in the Mahabharata",
+    "titleOriginal": "భారతములో యక్ష ప్రశ్నలు",
+    "author": "Gollapudi Veeraswami Son",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-202",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Essence of Ramayana",
+    "titleOriginal": "రామాయణ సారం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-203",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Dharma of Sri Ramayana",
+    "titleOriginal": "శ్రీ రామాయణ ధర్మం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-204",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Karthika Puranam",
+    "titleOriginal": "కార్తీక పురాణము",
+    "author": "Traditional",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-205",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "All is Shiva (108 Sacred Shrines of India)",
+    "titleOriginal": "సర్వం శివమయం (108 భారత దేశ క్షేత్రములు)",
+    "author": "Unknown",
+    "language": "Spirituality & Philosophy",
+    "id": "book-206",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Famous Sacred Shrines of India",
+    "titleOriginal": "భారత ప్రసిద్ధ పుణ్యక్షేత్రాలు",
+    "author": "Gajala Satyanarayana (గాజల సత్యనారాయణ)",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-207",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Our Famous Sacred Shrines",
+    "titleOriginal": "మన ప్రసిద్ధ పుణ్యక్షేత్రాలు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-208",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "18 Shakti Peethas",
+    "titleOriginal": "అష్టాదశ శక్తి పీఠములు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-209",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Glory of Sri Venkateswara",
+    "titleOriginal": "శ్రీ వేంకటేశ్వర వైభవం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-210",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Tiruvannamalai",
+    "titleOriginal": "తిరువణ్ణామలై",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-211",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Kanchi (Kanchipuram Temple Guide)",
+    "titleOriginal": "కంచి",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-212",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Kailash Manasarovar Pilgrimage",
+    "titleOriginal": "కైలాస్ మానస సరోవర్ తీర్థయాత్ర",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-213",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Swami Vivekananda: Life & Teachings",
+    "titleOriginal": "స్వామి వివేకానంద",
+    "author": "Ramakrishna Math",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-214",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Chicago Addresses (Swami Vivekananda)",
+    "titleOriginal": "చికాగో నగర ఉపన్యాసములు",
+    "author": "Swami Vivekananda",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-215",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Vivekananda's Call to Youth",
+    "titleOriginal": "యువకులకు వివేకానందుని పిలుపు",
+    "author": "Swami Vivekananda",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-216",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Himalayan Yogis",
+    "titleOriginal": "హిమాలయ యోగులు",
+    "author": "Dr. P.V. Ramakrishna (డా. పి.వి. రామకృష్ణ)",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-217",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Buddha: Life and Message",
+    "titleOriginal": "బుద్ధుడు: జీవితం - సందేశం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-218",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Theory of Karma",
+    "titleOriginal": "కర్మ సిద్ధాంతం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-219",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "What Did the Vedas Say?",
+    "titleOriginal": "వేదాలు ఏం చెప్పాయి?",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-220",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Upadesha Peeyusham (Nectar of Teachings)",
+    "titleOriginal": "ఉపదేశ పీయూషం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-221",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "The Path to Reach Krishna",
+    "titleOriginal": "కృష్ణుని చేర మార్గం",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-222",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Rajavidya (The Kingly Science)",
+    "titleOriginal": "రాజవిద్య",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-223",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Chanakya Neetulu (Chanakya's Maxims)",
+    "titleOriginal": "చాణక్య నీతులు",
+    "author": "Chanakya",
+    "language": "Telugu",
+    "category": "Business & Leadership",
+    "id": "book-224",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Indian Samskaras (Sacred Traditions)",
+    "titleOriginal": "భారతీయ సంస్కారములు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Spirituality & Philosophy",
+    "id": "book-225",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "The Alchemist (Parusavedi)",
+    "titleOriginal": "పరుసవేది",
+    "author": "Paulo Coelho (పాలో కొయిలో)",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-226",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "A Brief History of Time (Kalam Katha)",
+    "titleOriginal": "కాలం కథ",
+    "author": "Stephen Hawking (స్టీఫెన్ హాకింగ్)",
+    "language": "Telugu",
+    "category": "History & Science",
+    "id": "book-227",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Antaryami (The Inner Self)",
+    "titleOriginal": "అంతర్యామి",
+    "author": "Malladi Venkata Krishnamurthy",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-228",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Errapragada Antaryami",
+    "titleOriginal": "ఎర్రాప్రగడ అంతర్యామి",
+    "author": "Errapragada Ramakrishna",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-229",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Bhavani",
+    "titleOriginal": "భవాని",
+    "author": "Madhubabu (మధుబాబు)",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-230",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Cleopatra",
+    "titleOriginal": "క్లియోపాత్రా",
+    "author": "Dhavikonda Hanumantha Rao",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-231",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Gudilo Sex",
+    "titleOriginal": "గుడిలో సెక్స్",
+    "author": "Aroodha / Chalam",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-232",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Pedda Bala Siksha",
+    "titleOriginal": "పెద్ద బాలశిక్ష",
+    "author": "Gajula Satyanarayana",
+    "language": "Telugu",
+    "category": "Language & Heritage",
+    "id": "book-233",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Telugu Bala Siksha",
+    "titleOriginal": "తెలుగు బాల శిక్ష",
+    "author": "Traditional",
+    "language": "Telugu",
+    "category": "Language & Heritage",
+    "id": "book-234",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Vemana Poems (Vemana Padyalu)",
+    "titleOriginal": "వేమన పద్యాలు",
+    "author": "Yogi Vemana",
+    "language": "Telugu",
+    "category": "Language & Heritage",
+    "id": "book-235",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Panchatantra Stories",
+    "titleOriginal": "పంచతంత్రములు",
+    "author": "Vishnu Sharma",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-236",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Moral Stories (Neeti Kathalu)",
+    "titleOriginal": "నీతి కథలు",
+    "author": "Traditional",
+    "language": "Telugu",
+    "category": "Fiction & Literature",
+    "id": "book-237",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "100 Telugu Idioms & Proverbs",
+    "titleOriginal": "100 జాతీయాలు (100 Proverbs)",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Language & Heritage",
+    "id": "book-238",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "A Selection of Telugu Proverbs",
+    "titleOriginal": "తెలుగు సామెతలు",
+    "author": "Captain M.W. Carr",
+    "language": "Telugu & English",
+    "category": "Language & Heritage",
+    "id": "book-239",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Sanskrit Proverbs (Sanskrit Lokoktulu)",
+    "titleOriginal": "సంస్కృత లోకోక్తులు",
+    "author": "M.W. Carr",
+    "language": "Sanskrit & English",
+    "category": "Language & Heritage",
+    "id": "book-240",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Learn Tamil in 30 Days Through Telugu",
+    "titleOriginal": "30 రోజుల్లో తెలుగు ద్వారా తమిళం నేర్చుకోండి",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Language & Heritage",
+    "id": "book-241",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "108 Facts of Indian Brilliance",
+    "titleOriginal": "భారతీయ ప్రతిభా విశేషాలు - 108 నిజాలు",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "History & Science",
+    "id": "book-242",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "Hampi",
+    "titleOriginal": "హంపి",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "History & Science",
+    "id": "book-243",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "South India Travel Guide",
+    "titleOriginal": "దక్షిణ భారత్ ట్రావెల్ గైడ్",
+    "author": "Indian Map Service",
+    "language": "Telugu",
+    "category": "Travel & Culture",
+    "id": "book-244",
+    "coverUrl": null
+  },
+  {
+    "titleEn": "North India Travel Guide",
+    "titleOriginal": "ఉత్తర భారతదేశ యాత్రా గైడ్",
+    "author": "Unknown",
+    "language": "Telugu",
+    "category": "Travel & Culture",
+    "id": "book-245",
+    "coverUrl": null
+  }
+]</script>
+  <script>
+    const FLOOR_PHOTOS = [
+      "WhatsApp Image 2026-12-07 at 15.55.01.jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.04.jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05.jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (3).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (4).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (5).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (6).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (7).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (8).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (9).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (10).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (11).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (12).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (13).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (14).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (15).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (16).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (17).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (18).jpeg",
+      "WhatsApp Image 2026-12-07 at 15.55.05 (19).jpeg"
+    ];
+
+    const STORAGE_KEY = 'personal_books_kb_v1';
+    const CUSTOM_BOOKS_KEY = 'personal_books_custom_v1';
+    const GOAL_KEY = 'personal_books_goal_v1';
+
+    const CATEGORY_COLORS = {
+      'Self-Help & Productivity': ['#b45309', '#78350f'],
+      'Thinking & Creativity': ['#1d4ed8', '#1e3a8a'],
+      'Business & Leadership': ['#0f766e', '#134e4a'],
+      'Business & Finance': ['#15803d', '#14532d'],
+      'Spirituality & Philosophy': ['#7e22ce', '#4c1d95'],
+      'Communication & Relationships': ['#be123c', '#881337'],
+      'Software & Tech': ['#0369a1', '#0c4a6e'],
+      'Fiction & Literature': ['#9a3412', '#431407'],
+      'Psychology': ['#4338ca', '#312e81'],
+      'Language & Heritage': ['#a16207', '#713f12'],
+      'History & Science': ['#334155', '#0f172a'],
+      'Travel & Culture': ['#047857', '#064e3b'],
+    };
+
+    const PATHWAYS = [
+      {
+        id: 'lateral',
+        name: '🧠 The Lateral Thinker',
+        desc: 'de Bono, Kahneman, Dobelli, Adam Grant',
+        match: b => ['Edward de Bono', 'Daniel Kahneman', 'Rolf Dobelli', 'Adam Grant', 'Brian Christian & Tom Griffiths'].some(a => b.author.includes(a))
+      },
+      {
+        id: 'tech-leader',
+        name: '💻 Tech-to-Leader',
+        desc: 'Clean Code, Agile, Rework, Culture Code',
+        match: b => b.category === 'Software & Tech' || ['Start With Why', 'The Culture Code', 'Rework', 'The Diary of a CEO', 'Connecting the Dots'].includes(b.titleEn)
+      },
+      {
+        id: 'wisdom-bridge',
+        name: '🕉️ East-West Wisdom Bridge',
+        desc: 'Upanishads, Chanakya, Naval, Marcus Aurelius',
+        match: b => ['Chanakya', 'Upanishad', 'Bhagavad Gita', 'Meditations', 'Almanack of Naval', 'Power of Now', 'Vivekananda'].some(k => b.titleEn.includes(k))
+      },
+      {
+        id: 'finance',
+        name: '💰 Personal Finance Stack',
+        desc: 'Psychology of Money, Graham, Kiyosaki, Mutual Funds',
+        match: b => b.category === 'Business & Finance'
+      }
+    ];
+
+    const baseBooks = JSON.parse(document.getElementById('books-data').textContent);
+    const customBooks = JSON.parse(localStorage.getItem(CUSTOM_BOOKS_KEY) || '[]');
+    let allBooks = [...baseBooks, ...customBooks];
+    let kbState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let activePathway = null;
+    let currentBookId = null;
+    let activeTab = 'all';
+    let selectedAuthor = null;
+    let authorsCollapsed = false;
+    let selectedNoteTag = null;
+    let readingGoal = parseInt(localStorage.getItem(GOAL_KEY) || '24', 10);
+
+    function getBookState(id) {
+      return kbState[id] || { status: 'unread', fav: false, reread: false, rating: 0, takeaways: '', quotes: '', general: '', tags: '', customCover: '', related: [] };
+    }
+
+    function getEffectiveCover(book) {
+      const st = getBookState(book.id);
+      return (st.customCover && st.customCover.trim()) ? st.customCover.trim() : book.coverUrl;
+    }
+
+    function saveKB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(kbState));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function hasNotes(st) {
+      return Boolean((st.takeaways && st.takeaways.trim()) || (st.quotes && st.quotes.trim()) || (st.general && st.general.trim()));
+    }
+
+    function renderFallbackCoverHTML(book) {
+      const [c1, c2] = CATEGORY_COLORS[book.category] || ['#44403c', '#1c1917'];
+      const displayTitle = book.language === 'Telugu' && book.titleOriginal ? book.titleOriginal : book.titleEn;
+      return `
+        <div class="fallback-cover" style="background: linear-gradient(145deg, ${c1}, ${c2});">
+          <div class="fallback-cat">${escapeHtml(book.category)}</div>
+          <div class="fallback-title">${escapeHtml(displayTitle)}</div>
+          <div class="fallback-author">${escapeHtml(book.author)}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function populateCategoryFilter() {
+      const cats = Array.from(new Set(allBooks.map(b => b.category))).sort();
+      const sel = document.getElementById('catFilter');
+      const pickSel = document.getElementById('pickCat');
+      sel.innerHTML = '<option value="all">All Categories (' + cats.length + ')</option>';
+      pickSel.innerHTML = '<option value="all">Any Category</option>';
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+        pickSel.appendChild(opt.cloneNode(true));
+      });
+    }
+
+    function renderStats() {
+      const total = allBooks.length;
+      const eng = allBooks.filter(b => b.language === 'English').length;
+      const tel = allBooks.filter(b => b.language.includes('Telugu')).length;
+      let completed = 0, reading = 0, noted = 0, favs = 0;
+      allBooks.forEach(b => {
+        const st = getBookState(b.id);
+        if (st.status === 'completed') completed++;
+        if (st.status === 'reading') reading++;
+        if (hasNotes(st)) noted++;
+        if (st.fav) favs++;
+      });
+      const pct = Math.min(100, Math.round((completed / Math.max(1, readingGoal)) * 100));
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Total Library</div>
+          <div class="stat-value">${total}</div>
+          <div class="stat-sub">${eng} English • ${tel} Telugu/Bilingual</div>
+        </div>
+        <div class="stat-card" id="goalCard" style="cursor:pointer;" title="Click to edit your annual reading goal">
+          <div class="stat-label">Reading Goal ✎</div>
+          <div class="stat-value" style="color:var(--green);">${completed} <span style="font-size:1rem;color:var(--text-muted);font-weight:500;">/ ${readingGoal}</span></div>
+          <div class="goal-bar-wrap"><div class="goal-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Knowledge Notes</div>
+          <div class="stat-value" style="color:var(--accent);">${noted}</div>
+          <div class="stat-sub">${reading} currently reading</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Favorites</div>
+          <div class="stat-value" style="color:#d97706;">${favs}</div>
+          <div class="stat-sub">Starred highlights</div>
+        </div>
+      `;
+
+      document.getElementById('goalCard').addEventListener('click', () => {
+        const val = prompt('Set your annual reading goal (number of books):', readingGoal);
+        if (val && !isNaN(parseInt(val, 10)) && parseInt(val, 10) > 0) {
+          readingGoal = parseInt(val, 10);
+          localStorage.setItem(GOAL_KEY, String(readingGoal));
+          renderStats();
+        }
+      });
+    }
+
+    function renderHighlightBanner() {
+      const banner = document.getElementById('highlightBanner');
+      const notedBooks = allBooks.filter(b => hasNotes(getBookState(b.id)));
+      if (!notedBooks.length) {
+        banner.innerHTML = `
+          <div class="highlight-text">
+            <strong>💡 Memory Jogger:</strong> Click any book to add your <strong>Top 3 Takeaways</strong> or <strong>Quotes</strong> — they will appear here as daily highlights!
+          </div>
+        `;
+        return;
+      }
+      const pick = notedBooks[Math.floor(Math.random() * notedBooks.length)];
+      const st = getBookState(pick.id);
+      const snippet = (st.quotes || st.takeaways || st.general).trim().split('\n')[0];
+      banner.innerHTML = `
+        <div class="highlight-text" style="cursor:pointer;flex:1;" id="highlightJump">
+          <strong>💡 From "${escapeHtml(pick.titleEn)}":</strong> ${escapeHtml(snippet)}
+        </div>
+        <button class="btn" id="btnNextHighlight" style="padding:5px 10px;font-size:0.78rem;flex-shrink:0;">↻ Another</button>
+      `;
+      document.getElementById('highlightJump').addEventListener('click', () => openBookModal(pick.id));
+      document.getElementById('btnNextHighlight').addEventListener('click', renderHighlightBanner);
+    }
+
+    function renderPathways() {
+      const row = document.getElementById('pathwaysRow');
+      row.innerHTML = PATHWAYS.map(p => {
+        const count = allBooks.filter(p.match).length;
+        const activeCls = activePathway === p.id ? 'active' : '';
+        return `
+          <button class="pathway-chip ${activeCls}" data-pathway="${p.id}">
+            <strong>${p.name} (${count})</strong>
+            <span>${p.desc}</span>
+          </button>
+        `;
+      }).join('');
+
+      row.querySelectorAll('.pathway-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.pathway;
+          activePathway = activePathway === id ? null : id;
+          renderPathways();
+          renderBooks();
+        });
+      });
+    }
+
+    function getFilteredBooks() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const lang = document.getElementById('langFilter').value;
+      const cat = document.getElementById('catFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = allBooks.filter(b => {
+        const st = getBookState(b.id);
+        if (activePathway) {
+          const pw = PATHWAYS.find(p => p.id === activePathway);
+          if (pw && !pw.match(b)) return false;
+        }
+        if (lang !== 'all') {
+          if (lang === 'Bilingual' && !b.language.includes('&')) return false;
+          if (lang === 'English' && b.language !== 'English') return false;
+          if (lang === 'Telugu' && !b.language.includes('Telugu')) return false;
+        }
+        if (cat !== 'all' && b.category !== cat) return false;
+        if (status === 'favorites' && !st.fav) return false;
+        else if (status === 'has_notes' && !hasNotes(st)) return false;
+        else if (!['all', 'favorites', 'has_notes'].includes(status) && st.status !== status) return false;
+
+        if (q) {
+          const hay = [b.titleEn, b.titleOriginal, b.author, b.category, st.takeaways, st.quotes, st.general, st.tags].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'title') list.sort((a, b) => a.titleEn.localeCompare(b.titleEn));
+      else if (sort === 'author') list.sort((a, b) => a.author.localeCompare(b.author));
+      else if (sort === 'notes') list.sort((a, b) => Number(hasNotes(getBookState(b.id))) - Number(hasNotes(getBookState(a.id)))).reverse();
+
+      return list;
+    }
+
+    function renderBookCardHTML(b) {
+      const st = getBookState(b.id);
+      const statusLabels = { unread: 'To Read', reading: 'Reading', completed: 'Completed', reference: 'Reference' };
+      const showOrig = b.titleOriginal && b.titleOriginal !== b.titleEn;
+      const cover = getEffectiveCover(b);
+      const coverHtml = cover
+        ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(b.titleEn)}" loading="lazy" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(renderFallbackCoverHTML(b))}')" />`
+        : renderFallbackCoverHTML(b);
+
+      return `
+        <article class="card" data-id="${b.id}">
+          <div class="cover-wrap">
+            ${coverHtml}
+            ${st.fav ? '<div class="badge-fav" title="Favorite">⭐</div>' : ''}
+            ${st.status !== 'unread' ? `<div class="badge-status ${st.status}">${statusLabels[st.status]}</div>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(b.titleEn)}</div>
+            ${showOrig ? `<div class="card-telugu">${escapeHtml(b.titleOriginal)}</div>` : ''}
+            <div class="card-author">${escapeHtml(b.author)}</div>
+            <div class="card-meta">
+              <span class="pill pill-lang">${escapeHtml(b.language)}</span>
+              <span class="pill">${escapeHtml(b.category)}</span>
+              ${st.rating ? `<span class="card-rating">${'★'.repeat(st.rating)}</span>` : ''}
+              ${st.reread ? '<span class="pill" style="background:#dbeafe;color:#1d4ed8;">🔁 Re-read</span>' : ''}
+              ${hasNotes(st) ? '<span class="pill pill-notes">📝 Notes</span>' : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBooks() {
+      const list = getFilteredBooks();
+      const grid = document.getElementById('bookGrid');
+      document.getElementById('resultsCount').textContent = `Showing ${list.length} of ${allBooks.length} books`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No matching books found</h3><p>Try clearing your search or filters.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(renderBookCardHTML).join('');
+
+      grid.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => openBookModal(card.dataset.id));
+      });
+    }
+
+    function getAuthorGroups() {
+      const map = new Map();
+      allBooks.forEach(b => {
+        const key = b.author || 'Unknown';
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(b);
+      });
+      const generic = new Set(['Unknown', 'Various', 'Traditional']);
+      return Array.from(map.entries())
+        .map(([author, books]) => ({ author, books }))
+        .sort((a, b) => {
+          const ag = generic.has(a.author) ? 1 : 0;
+          const bg = generic.has(b.author) ? 1 : 0;
+          if (ag !== bg) return ag - bg;
+          if (b.books.length !== a.books.length) return b.books.length - a.books.length;
+          return a.author.localeCompare(b.author);
+        });
+    }
+
+    function renderAuthorsView() {
+      const q = document.getElementById('authorSearchInput').value.trim().toLowerCase();
+      const onlyMulti = document.getElementById('chkMultiBookAuthors').checked;
+      let groups = getAuthorGroups();
+
+      if (onlyMulti) groups = groups.filter(g => g.books.length >= 2);
+      if (q) groups = groups.filter(g => g.author.toLowerCase().includes(q));
+
+      if (!selectedAuthor || !groups.some(g => g.author === selectedAuthor)) {
+        selectedAuthor = groups.length ? groups[0].author : null;
+      }
+
+      const listEl = document.getElementById('authorsList');
+      listEl.innerHTML = groups.map(g => `
+        <button class="author-chip ${g.author === selectedAuthor ? 'active' : ''}" data-author="${escapeHtml(g.author)}">
+          <span>${escapeHtml(g.author)}</span>
+          <span class="author-count">${g.books.length}</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.author-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedAuthor = btn.dataset.author;
+          renderAuthorsView();
+        });
+      });
+
+      const banner = document.getElementById('authorHeaderBanner');
+      const grid = document.getElementById('authorBookGrid');
+
+      if (!selectedAuthor) {
+        banner.innerHTML = '<span>No matching authors found.</span>';
+        grid.innerHTML = '';
+        return;
+      }
+
+      const activeGroup = groups.find(g => g.author === selectedAuthor);
+      const books = activeGroup ? activeGroup.books : [];
+      const notedCount = books.filter(b => hasNotes(getBookState(b.id))).length;
+      const doneCount = books.filter(b => getBookState(b.id).status === 'completed').length;
+
+      banner.innerHTML = `
+        <div>
+          <h2 style="font-size:1.3rem;">✍️ ${escapeHtml(selectedAuthor)}</h2>
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;">
+            ${books.length} ${books.length === 1 ? 'book' : 'books'} in your library • ${doneCount} completed • ${notedCount} with notes
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = books.map(renderBookCardHTML).join('');
+      grid.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => openBookModal(card.dataset.id));
+      });
+    }
+
+    function renderMyNotesView() {
+      const notedBooks = allBooks.filter(b => {
+        const st = getBookState(b.id);
+        return hasNotes(st) || st.reread || st.rating > 0;
+      });
+
+      const tagCounts = new Map();
+      notedBooks.forEach(b => {
+        const tags = (getBookState(b.id).tags || '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+        tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1));
+      });
+
+      const tagCloud = document.getElementById('tagCloud');
+      if (tagCounts.size) {
+        tagCloud.innerHTML = `<button class="tag-pill ${!selectedNoteTag ? 'active' : ''}" data-tag="">All (${notedBooks.length})</button>` +
+          Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]).map(([tag, cnt]) =>
+            `<button class="tag-pill ${selectedNoteTag === tag ? 'active' : ''}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)} (${cnt})</button>`
+          ).join('');
+        tagCloud.querySelectorAll('.tag-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedNoteTag = btn.dataset.tag || null;
+            renderMyNotesView();
+          });
+        });
+      } else {
+        tagCloud.innerHTML = '';
+      }
+
+      const filtered = selectedNoteTag
+        ? notedBooks.filter(b => (getBookState(b.id).tags || '').toLowerCase().split(',').map(t => t.trim()).includes(selectedNoteTag))
+        : notedBooks;
+
+      const feed = document.getElementById('notesFeed');
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No notes saved yet</h3><p>Click any book in your library to add Top 3 Takeaways, quotes, or a star rating.</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(b => {
+        const st = getBookState(b.id);
+        const content = [st.takeaways, st.quotes, st.general].filter(Boolean).join('\n—\n');
+        return `
+          <article class="note-card" data-id="${b.id}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <div style="font-weight:700;font-size:1rem;">${escapeHtml(b.titleEn)}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(b.author)}</div>
+              </div>
+              <div class="card-rating">${st.rating ? '★'.repeat(st.rating) : ''}</div>
+            </div>
+            ${content ? `<div class="note-snippet">${escapeHtml(content)}</div>` : ''}
+            <div class="card-meta" style="margin-top:10px;">
+              ${st.reread ? '<span class="pill" style="background:#dbeafe;color:#1d4ed8;">🔁 Must Re-read</span>' : ''}
+              ${(st.tags || '').split(',').map(t => t.trim()).filter(Boolean).map(t => `<span class="pill">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('.note-card').forEach(card => {
+        card.addEventListener('click', () => openBookModal(card.dataset.id));
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabAllBooks').classList.toggle('active', tab === 'all');
+      document.getElementById('tabByAuthor').classList.toggle('active', tab === 'author');
+      document.getElementById('tabMyNotes').classList.toggle('active', tab === 'notes');
+      document.getElementById('allBooksView').style.display = tab === 'all' ? 'block' : 'none';
+      document.getElementById('byAuthorView').style.display = tab === 'author' ? 'block' : 'none';
+      document.getElementById('myNotesView').style.display = tab === 'notes' ? 'block' : 'none';
+      if (tab === 'author') renderAuthorsView();
+      else if (tab === 'notes') renderMyNotesView();
+      else renderBooks();
+    }
+
+    function renderRelatedChips(bookId) {
+      const st = getBookState(bookId);
+      const relIds = Array.isArray(st.related) ? st.related : [];
+      const wrap = document.getElementById('relatedBooksChips');
+      wrap.innerHTML = relIds.map(rid => {
+        const rb = allBooks.find(x => x.id === rid);
+        if (!rb) return '';
+        return `<span class="pill" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;cursor:pointer;background:var(--accent-soft);color:#92400e;">
+          <span onclick="openBookModal('${rb.id}')">🔗 ${escapeHtml(rb.titleEn)}</span>
+          <span onclick="removeRelatedBook('${rb.id}')" style="font-weight:700;cursor:pointer;">×</span>
+        </span>`;
+      }).join('');
+    }
+
+    window.removeRelatedBook = function(rid) {
+      const st = getBookState(currentBookId);
+      st.related = (st.related || []).filter(id => id !== rid);
+      kbState[currentBookId] = st;
+      saveKB();
+      renderRelatedChips(currentBookId);
+    };
+
+    function openBookModal(id) {
+      currentBookId = id;
+      const b = allBooks.find(x => x.id === id);
+      if (!b) return;
+      const st = getBookState(id);
+
+      document.getElementById('modalTitleEn').textContent = b.titleEn;
+      const origEl = document.getElementById('modalTitleOrig');
+      origEl.textContent = (b.titleOriginal && b.titleOriginal !== b.titleEn) ? b.titleOriginal : '';
+      document.getElementById('modalAuthor').textContent = `by ${b.author}`;
+      document.getElementById('modalMetaInfo').textContent = `${b.language} • ${b.category}${b.year ? ' • ' + b.year : ''}`;
+
+      const cover = getEffectiveCover(b);
+      const coverEl = document.getElementById('modalCover');
+      coverEl.innerHTML = cover
+        ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(b.titleEn)}" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(renderFallbackCoverHTML(b))}')" />`
+        : renderFallbackCoverHTML(b);
+
+      document.querySelectorAll('#modalStatusRow .status-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === st.status);
+      });
+
+      document.querySelectorAll('#modalStarRow .star-btn').forEach(btn => {
+        btn.classList.toggle('lit', Number(btn.dataset.star) <= (st.rating || 0));
+      });
+
+      document.getElementById('btnToggleFav').textContent = st.fav ? '⭐ Favorited' : '☆ Add to Favorites';
+      document.getElementById('btnToggleReread').textContent = st.reread ? '🔁 Marked Must Re-read' : '🔁 Must Re-read';
+
+      document.getElementById('noteTakeaways').value = st.takeaways || '';
+      document.getElementById('noteQuotes').value = st.quotes || '';
+      document.getElementById('noteGeneral').value = st.general || '';
+      document.getElementById('noteTags').value = st.tags || '';
+      document.getElementById('noteCoverUrl').value = st.customCover || '';
+
+      const relSel = document.getElementById('selectRelatedBook');
+      relSel.innerHTML = '<option value="">+ Link a related book...</option>' +
+        allBooks.filter(x => x.id !== id).sort((a, b) => a.titleEn.localeCompare(b.titleEn))
+          .map(x => `<option value="${x.id}">${escapeHtml(x.titleEn)} — ${escapeHtml(x.author)}</option>`).join('');
+      renderRelatedChips(id);
+
+      document.getElementById('bookModal').classList.add('open');
+    }
+
+    function rollNextReads() {
+      const lang = document.getElementById('pickLang').value;
+      const cat = document.getElementById('pickCat').value;
+      const pool = allBooks.filter(b => {
+        const st = getBookState(b.id);
+        if (st.status !== 'unread') return false;
+        if (lang !== 'all') {
+          if (lang === 'English' && b.language !== 'English') return false;
+          if (lang === 'Telugu' && !b.language.includes('Telugu')) return false;
+        }
+        if (cat !== 'all' && b.category !== cat) return false;
+        return true;
+      });
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+      const container = document.getElementById('pickResults');
+      if (!shuffled.length) {
+        container.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">No unread books match those filters!</p>';
+        return;
+      }
+      container.innerHTML = shuffled.map(b => `
+        <div class="pick-card" data-id="${b.id}">
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(b.titleEn)}</div>
+            ${b.titleOriginal && b.titleOriginal !== b.titleEn ? `<div class="card-telugu" style="font-size:0.82rem;">${escapeHtml(b.titleOriginal)}</div>` : ''}
+            <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(b.author)} • ${escapeHtml(b.language)} • ${escapeHtml(b.category)}</div>
+          </div>
+          <span style="font-size:0.82rem;color:var(--accent);font-weight:600;">Open →</span>
+        </div>
+      `).join('');
+      container.querySelectorAll('.pick-card').forEach(el => {
+        el.addEventListener('click', () => {
+          document.getElementById('pickModal').classList.remove('open');
+          openBookModal(el.dataset.id);
+        });
+      });
+    }
+
+    // Event Listeners
+    document.getElementById('tabAllBooks').addEventListener('click', () => switchTab('all'));
+    document.getElementById('tabByAuthor').addEventListener('click', () => switchTab('author'));
+    document.getElementById('tabMyNotes').addEventListener('click', () => switchTab('notes'));
+    document.getElementById('btnPickNext').addEventListener('click', () => {
+      rollNextReads();
+      document.getElementById('pickModal').classList.add('open');
+    });
+    document.getElementById('btnClosePickModal').addEventListener('click', () => document.getElementById('pickModal').classList.remove('open'));
+    document.getElementById('btnRerollPick').addEventListener('click', rollNextReads);
+    document.getElementById('pickLang').addEventListener('change', rollNextReads);
+    document.getElementById('pickCat').addEventListener('change', rollNextReads);
+    document.getElementById('authorSearchInput').addEventListener('input', () => {
+      if (authorsCollapsed) {
+        authorsCollapsed = false;
+        document.getElementById('authorsList').classList.remove('collapsed');
+        document.getElementById('btnToggleAuthorsList').textContent = '▾ Hide Authors';
+      }
+      renderAuthorsView();
+    });
+    document.getElementById('chkMultiBookAuthors').addEventListener('change', renderAuthorsView);
+    document.getElementById('btnToggleAuthorsList').addEventListener('click', () => {
+      authorsCollapsed = !authorsCollapsed;
+      document.getElementById('authorsList').classList.toggle('collapsed', authorsCollapsed);
+      document.getElementById('btnToggleAuthorsList').textContent = authorsCollapsed ? '▸ Show Authors' : '▾ Hide Authors';
+    });
+
+    ['searchInput', 'langFilter', 'catFilter', 'statusFilter', 'sortSelect'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderBooks);
+      document.getElementById(id).addEventListener('change', renderBooks);
+    });
+
+    document.getElementById('btnClearFilters').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('langFilter').value = 'all';
+      document.getElementById('catFilter').value = 'all';
+      document.getElementById('statusFilter').value = 'all';
+      document.getElementById('sortSelect').value = 'default';
+      activePathway = null;
+      renderPathways();
+      renderBooks();
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      document.getElementById('bookModal').classList.remove('open');
+    });
+
+    document.getElementById('bookModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookModal') document.getElementById('bookModal').classList.remove('open');
+    });
+
+    document.querySelectorAll('#modalStatusRow .status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modalStatusRow .status-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const st = getBookState(currentBookId);
+        st.status = btn.dataset.status;
+        kbState[currentBookId] = st;
+        saveKB();
+        renderStats();
+        renderBooks();
+        if (activeTab === 'author') renderAuthorsView();
+      });
+    });
+
+    document.getElementById('btnToggleFav').addEventListener('click', () => {
+      const st = getBookState(currentBookId);
+      st.fav = !st.fav;
+      kbState[currentBookId] = st;
+      saveKB();
+      document.getElementById('btnToggleFav').textContent = st.fav ? '⭐ Favorited' : '☆ Add to Favorites';
+      renderStats();
+      renderBooks();
+      if (activeTab === 'author') renderAuthorsView();
+      if (activeTab === 'notes') renderMyNotesView();
+    });
+
+    document.querySelectorAll('#modalStarRow .star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = getBookState(currentBookId);
+        const val = Number(btn.dataset.star);
+        st.rating = st.rating === val ? 0 : val;
+        kbState[currentBookId] = st;
+        saveKB();
+        document.querySelectorAll('#modalStarRow .star-btn').forEach(b => {
+          b.classList.toggle('lit', Number(b.dataset.star) <= st.rating);
+        });
+        renderBooks();
+        if (activeTab === 'author') renderAuthorsView();
+        if (activeTab === 'notes') renderMyNotesView();
+      });
+    });
+
+    document.getElementById('btnToggleReread').addEventListener('click', () => {
+      const st = getBookState(currentBookId);
+      st.reread = !st.reread;
+      kbState[currentBookId] = st;
+      saveKB();
+      document.getElementById('btnToggleReread').textContent = st.reread ? '🔁 Marked Must Re-read' : '🔁 Must Re-read';
+      renderBooks();
+      if (activeTab === 'author') renderAuthorsView();
+      if (activeTab === 'notes') renderMyNotesView();
+    });
+
+    document.getElementById('selectRelatedBook').addEventListener('change', (e) => {
+      const rid = e.target.value;
+      if (!rid) return;
+      const st = getBookState(currentBookId);
+      st.related = Array.from(new Set([...(st.related || []), rid]));
+      kbState[currentBookId] = st;
+      saveKB();
+      e.target.value = '';
+      renderRelatedChips(currentBookId);
+    });
+
+    document.getElementById('inputCustomCover').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          document.getElementById('noteCoverUrl').value = dataUrl;
+          document.getElementById('modalCover').innerHTML = `<img src="${dataUrl}" alt="Custom cover" />`;
+          showToast('Cover photo attached! Click Save to keep it.');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnSaveNotes').addEventListener('click', () => {
+      const st = getBookState(currentBookId);
+      st.takeaways = document.getElementById('noteTakeaways').value;
+      st.quotes = document.getElementById('noteQuotes').value;
+      st.general = document.getElementById('noteGeneral').value;
+      st.tags = document.getElementById('noteTags').value;
+      st.customCover = document.getElementById('noteCoverUrl').value.trim();
+      kbState[currentBookId] = st;
+      saveKB();
+      renderStats();
+      renderHighlightBanner();
+      renderBooks();
+      if (activeTab === 'author') renderAuthorsView();
+      if (activeTab === 'notes') renderMyNotesView();
+      showToast('Knowledge base updated!');
+      document.getElementById('bookModal').classList.remove('open');
+    });
+
+    // Add Book Modal
+    document.getElementById('btnAddBook').addEventListener('click', () => {
+      document.getElementById('addModal').classList.add('open');
+    });
+    document.getElementById('btnCloseAddModal').addEventListener('click', () => {
+      document.getElementById('addModal').classList.remove('open');
+    });
+    document.getElementById('btnSaveNewBook').addEventListener('click', () => {
+      const titleEn = document.getElementById('newTitleEn').value.trim();
+      if (!titleEn) return alert('Please enter an English title.');
+      const newBook = {
+        id: 'custom-' + Date.now(),
+        titleEn,
+        titleOriginal: document.getElementById('newTitleOrig').value.trim() || titleEn,
+        author: document.getElementById('newAuthor').value.trim() || 'Unknown',
+        language: document.getElementById('newLanguage').value,
+        category: document.getElementById('newCategory').value.trim() || 'Self-Help & Productivity',
+        coverUrl: null
+      };
+      customBooks.push(newBook);
+      localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(customBooks));
+      allBooks = [...baseBooks, ...customBooks];
+      populateCategoryFilter();
+      renderStats();
+      renderPathways();
+      renderBooks();
+      document.getElementById('addModal').classList.remove('open');
+      document.getElementById('newTitleEn').value = '';
+      document.getElementById('newTitleOrig').value = '';
+      document.getElementById('newAuthor').value = '';
+      showToast('Added to library!');
+    });
+
+    // Export / Import JSON
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const payload = { exportedAt: new Date().toISOString(), notes: kbState, customBooks };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'personal-library-kb-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported backup JSON!');
+    });
+
+    document.getElementById('inputImport').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.notes) {
+            kbState = { ...kbState, ...data.notes };
+            saveKB();
+          }
+          if (Array.isArray(data.customBooks)) {
+            localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(data.customBooks));
+            allBooks = [...baseBooks, ...data.customBooks];
+          }
+          populateCategoryFilter();
+          renderStats();
+          renderPathways();
+          renderBooks();
+          showToast('Imported knowledge base!');
+        } catch {
+          alert('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Floor Photo Cropper
+    let cropImg = null;
+    let cropRect = null;
+    let isDraggingCrop = false;
+    let cropStart = null;
+
+    function loadFloorPhotoToCanvas(filename) {
+      const canvas = document.getElementById('cropCanvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.onload = () => {
+        cropImg = img;
+        cropRect = null;
+        document.getElementById('btnUseCrop').disabled = true;
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        const pctx = document.getElementById('cropPreviewCanvas').getContext('2d');
+        pctx.clearRect(0, 0, 180, 250);
+      };
+      img.src = encodeURI('./' + filename);
+    }
+
+    function redrawCropCanvas() {
+      if (!cropImg) return;
+      const canvas = document.getElementById('cropCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(cropImg, 0, 0);
+      if (cropRect && cropRect.w > 4 && cropRect.h > 4) {
+        ctx.fillStyle = 'rgba(0,0,0,0.42)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(cropImg, cropRect.x, cropRect.y, cropRect.w, cropRect.h, cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+
+        const prev = document.getElementById('cropPreviewCanvas');
+        const pctx = prev.getContext('2d');
+        pctx.clearRect(0, 0, prev.width, prev.height);
+        pctx.drawImage(cropImg, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, prev.width, prev.height);
+        document.getElementById('btnUseCrop').disabled = false;
+      }
+    }
+
+    function getCanvasPoint(e) {
+      const canvas = document.getElementById('cropCanvas');
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    const cropCanvasEl = document.getElementById('cropCanvas');
+    const startCrop = (e) => {
+      if (!cropImg) return;
+      e.preventDefault();
+      isDraggingCrop = true;
+      cropStart = getCanvasPoint(e);
+      cropRect = { x: cropStart.x, y: cropStart.y, w: 0, h: 0 };
+    };
+    const moveCrop = (e) => {
+      if (!isDraggingCrop || !cropStart) return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e);
+      cropRect = {
+        x: Math.min(cropStart.x, pt.x),
+        y: Math.min(cropStart.y, pt.y),
+        w: Math.abs(pt.x - cropStart.x),
+        h: Math.abs(pt.y - cropStart.y)
+      };
+      redrawCropCanvas();
+    };
+    const endCrop = () => { isDraggingCrop = false; };
+
+    cropCanvasEl.addEventListener('mousedown', startCrop);
+    cropCanvasEl.addEventListener('mousemove', moveCrop);
+    window.addEventListener('mouseup', endCrop);
+    cropCanvasEl.addEventListener('touchstart', startCrop, { passive: false });
+    cropCanvasEl.addEventListener('touchmove', moveCrop, { passive: false });
+    window.addEventListener('touchend', endCrop);
+
+    document.getElementById('btnOpenFloorCropper').addEventListener('click', () => {
+      const strip = document.getElementById('floorPhotoStrip');
+      strip.innerHTML = FLOOR_PHOTOS.map((fn, idx) => `
+        <img src="${encodeURI('./' + fn)}" title="${fn}" data-fn="${fn}"
+          style="height:64px;width:42px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid ${idx === 0 ? 'var(--accent)' : 'var(--border)'};flex-shrink:0;" />
+      `).join('');
+      strip.querySelectorAll('img').forEach(imgEl => {
+        imgEl.addEventListener('click', () => {
+          strip.querySelectorAll('img').forEach(x => x.style.borderColor = 'var(--border)');
+          imgEl.style.borderColor = 'var(--accent)';
+          loadFloorPhotoToCanvas(imgEl.dataset.fn);
+        });
+      });
+      loadFloorPhotoToCanvas(FLOOR_PHOTOS[0]);
+      document.getElementById('cropModal').classList.add('open');
+    });
+
+    document.getElementById('btnCloseCropModal').addEventListener('click', () => {
+      document.getElementById('cropModal').classList.remove('open');
+    });
+
+    document.getElementById('btnUseCrop').addEventListener('click', () => {
+      if (!cropImg || !cropRect || cropRect.w < 5 || cropRect.h < 5) return;
+      const out = document.createElement('canvas');
+      out.width = 240;
+      out.height = Math.round(240 * (cropRect.h / cropRect.w));
+      out.getContext('2d').drawImage(cropImg, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, out.width, out.height);
+      const dataUrl = out.toDataURL('image/jpeg', 0.85);
+      document.getElementById('noteCoverUrl').value = dataUrl;
+      document.getElementById('modalCover').innerHTML = `<img src="${dataUrl}" alt="Cropped cover" />`;
+      document.getElementById('cropModal').classList.remove('open');
+      showToast('Cropped cover attached! Click Save to keep it.');
+    });
+
+    // Init
+    populateCategoryFilter();
+    renderStats();
+    renderHighlightBanner();
+    renderPathways();
+    renderBooks();
+  </script>
+</body>
+</html>

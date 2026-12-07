@@ -1,0 +1,7 @@
+*.jpeg
+*.jpg
+*.png
+*.py
+books.json
+.vercelignore
+.DS_Store
